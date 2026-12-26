@@ -54,6 +54,14 @@ python -m uvicorn figpso_uil.webui.backend.main:app --port 8000
 
 Then open http://localhost:8000. See `RUN_UI.md` for more on the web console.
 
+## Contributing and contact
+
+This project is open to corrections, improvements, new ideas and
+collaboration. If you find a mistake or want to work on something together,
+open an issue or a pull request, or write to
+[ecis.survey.supportmail@gmail.com](mailto:ecis.survey.supportmail@gmail.com).
+
 ## Licence
 
-No licence has been chosen yet, so no reuse rights are granted at this time.
+UIL is released under the [MIT License](LICENSE). Third-party media in
+`webui/frontend/assets/` stays under its original terms.
