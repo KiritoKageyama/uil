@@ -6,6 +6,8 @@ a "cognitive layer" that records training decisions, mines rules from them,
 tests causal hypotheses, and keeps the resulting knowledge in an event-sourced,
 editable history.
 
+![The UIL start page](docs/screenshots/site.png)
+
 ## What the experiments show
 
 This project reports its negative results as plainly as its positive ones.
@@ -46,13 +48,23 @@ name and run commands from the parent folder:
 
 ```bash
 git clone https://github.com/KiritoKageyama/uil.git figpso_uil
-pip install numpy scipy scikit-learn xgboost -r figpso_uil/requirements-webui.txt
+pip install numpy scipy "scikit-learn<1.10" xgboost -r figpso_uil/requirements-webui.txt
 
 python figpso_uil/tests/test_law_fidelity.py
 python -m uvicorn figpso_uil.webui.backend.main:app --port 8000
 ```
 
+scikit-learn 1.10 removed an option that UIL's symbolic classifier uses, so stay
+below that version for now. These steps were tested on Windows with Python 3.12
+and scikit-learn 1.9.1.
+
 Then open http://localhost:8000. See `RUN_UI.md` for more on the web console.
+
+![Mission Control after a run on the breast cancer dataset](docs/screenshots/mission-control.png)
+
+This is one run on one data split, so its accuracy is an example, not a benchmark.
+
+![The principles and causal hypotheses UIL holds after that run](docs/screenshots/principles.png)
 
 ## Contributing and contact
 
